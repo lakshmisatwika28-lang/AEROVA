@@ -8,47 +8,43 @@ Last updated: 2026-12-03
 
 \## Completed
 
-\- Project planning and architecture overview (docs/AEROVA\_Project\_Overview.pdf)
+\- Project planning and overview (docs/AEROVA\_Project\_Overview.pdf)
 
-\- Repository created, README added
+\- Repository, README, folder structure, .gitignore (PR #1)
 
-\- Python environment with pinned dependencies (numpy, rasterio, pytest, ruff)
+\- Python environment with pinned dependencies
 
-\- Project folder skeleton and .gitignore (PR #1)
+\- Tracking docs: progress, AI usage log, ADR 001 (PR #2)
+
+\- Sample Sen1Floods11 chip downloaded and verified with 3 passing tests (PR #3)
+
+\- GitHub Actions CI: lint and tests on every pull request (PR #4)
 
 
 
 \## Current milestone
 
-v0.1.0: Repository Foundation
+v0.1.0: Repository Foundation (finishing: tag and README review)
 
 
 
-\## Pending (v0.1.0)
+\## Next milestone
 
-\- \[ ] Tracking docs (progress, ai\_usage, ADR 001)
-
-\- \[ ] Download one Sen1Floods11 chip and write a data-loading test
-
-\- \[ ] GitHub Actions workflow (lint + tests)
-
-\- \[ ] Tag v0.1.0
+Week 1: Otsu baseline and evaluation metrics (IoU, Dice, precision, recall)
 
 
 
-\## Known bugs
+\## Known issues
 
-None
+\- CI skips the 3 data tests because the sample chip is not on GitHub
 
+\- Harmless rasterio shutdown error on Python 3.13 when files are opened without "with"
 
-
-\## Commits / PRs
-
-\- PR #1: repository foundation (merged)
+\- Early commit messages do not follow the type: description style
 
 
 
-\## Next recommended task
+\## Notes
 
-Data-loading test for a Sen1Floods11 chip
+\- Label value -1 means "no data". About 66% of the sample chip is -1.
 
