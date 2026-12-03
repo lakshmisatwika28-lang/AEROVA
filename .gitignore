@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Data and model weights (large, never commit)
+data/*
+!data/README.md
+*.pt
+*.pth
+*.onnx
+
+# Databases
+*.db
+*.sqlite3
+
+# Frontend
+node_modules/
+dist/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
