@@ -2,43 +2,57 @@
 
 
 
-Last updated: 2026-12-03
+Last updated: 2026-12-05
 
 
 
 \## Completed
 
-\- Project planning and overview (docs/AEROVA\_Project\_Overview.pdf)
+\- v0.1.0: repository, folder structure, tracking docs, tests, CI
 
-\- Repository, README, folder structure, .gitignore (PR #1)
+\- Segmentation scores (precision, recall, IoU, Dice) with unit tests
 
-\- Python environment with pinned dependencies
+\- Function that counts TP, FP, FN while ignoring pixels with no radar or no label, with tests
 
-\- Tracking docs: progress, AI usage log, ADR 001 (PR #2)
+\- Test split chips downloaded (90 listed, 182 .tif files in data/raw including 2 Bolivia files)
 
-\- Sample Sen1Floods11 chip downloaded and verified with 3 passing tests (PR #3)
-
-\- GitHub Actions CI: lint and tests on every pull request (PR #4)
+\- Otsu baseline evaluated on the test split (see docs/eval\_reports/otsu\_baseline.md)
 
 
 
 \## Current milestone
 
-v0.1.0: Repository Foundation (finishing: tag and README review)
+Week 1 wrap-up, then Week 2: U-Net
 
 
 
-\## Next milestone
+\## Key result so far
 
-Week 1: Otsu baseline and evaluation metrics (IoU, Dice, precision, recall)
+Otsu baseline, pooled over 88 scored test chips: IoU 0.231, Dice 0.376, precision 0.253, recall 0.729.
+
+Median per-chip IoU is only 0.051. The first Bolivia chip (IoU 0.80) was an unusually easy case.
+
+
+
+\## Next tasks
+
+\- \[ ] Learn how a neural network sees an image (explanation before code)
+
+\- \[ ] Build a data loader that serves chips to PyTorch
+
+\- \[ ] Build and train a small U-Net
+
+\- \[ ] Score it with the same code and compare with Otsu on the same test chips
 
 
 
 \## Known issues
 
-\- CI skips the 3 data tests because the sample chip is not on GitHub
+\- CI skips the 3 data tests because the data is not on GitHub
 
-\- Harmless rasterio shutdown error on Python 3.13 when files are opened without "with"
+\- Git sometimes shows "Deletion of directory failed" on Windows. It is harmless, answer n
+
+\- Otsu per-chip IoU is 0 on chips with no water, by definition of our scoring
 
 \- Early commit messages do not follow the type: description style
 
@@ -46,5 +60,7 @@ Week 1: Otsu baseline and evaluation metrics (IoU, Dice, precision, recall)
 
 \## Notes
 
-\- Label value -1 means "no data". About 66% of the sample chip is -1.
+\- Label -1 means no data and is always excluded from scores
+
+\- Evaluation uses the official Sen1Floods11 hand-labeled test list
 
