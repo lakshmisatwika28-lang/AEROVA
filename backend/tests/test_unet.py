@@ -36,3 +36,25 @@ def test_down_block_rounds_odd_sizes_down():
     block = DownBlock(8, 16)
     y = block(torch.rand(1, 8, 65, 65))
     assert y.shape == (1, 16, 32, 32)
+
+
+def test_up_block_doubles_size_and_uses_skip_channels():
+    torch = pytest.importorskip("torch")
+    from backend.app.ml.unet import UpBlock
+
+    block = UpBlock(16, 8)
+    x = torch.rand(1, 16, 32, 32)
+    skip = torch.rand(1, 8, 64, 64)
+    y = block(x, skip)
+    assert y.shape == (1, 8, 64, 64)
+
+
+def test_up_block_output_depends_on_the_skip():
+    torch = pytest.importorskip("torch")
+    from backend.app.ml.unet import UpBlock
+
+    block = UpBlock(16, 8)
+    x = torch.rand(1, 16, 32, 32)
+    y1 = block(x, torch.rand(1, 8, 64, 64))
+    y2 = block(x, torch.rand(1, 8, 64, 64))
+    assert not torch.allclose(y1, y2)
