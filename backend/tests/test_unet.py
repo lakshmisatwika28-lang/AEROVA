@@ -1,0 +1,20 @@
+import pytest
+
+
+def test_conv_block_keeps_size_and_changes_channels():
+    torch = pytest.importorskip("torch")
+    from backend.app.ml.unet import ConvBlock
+
+    block = ConvBlock(2, 8)
+    x = torch.rand(1, 2, 64, 64)
+    y = block(x)
+    assert y.shape == (1, 8, 64, 64)
+
+
+def test_conv_block_output_is_not_negative():
+    torch = pytest.importorskip("torch")
+    from backend.app.ml.unet import ConvBlock
+
+    block = ConvBlock(2, 8)
+    y = block(torch.rand(1, 2, 64, 64))
+    assert (y >= 0).all()
