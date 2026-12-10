@@ -1,3 +1,4 @@
+import torch
 from torch import nn
 
 
@@ -27,3 +28,15 @@ class DownBlock(nn.Module):
 
     def forward(self, x):
         return self.layers(x)
+
+
+class UpBlock(nn.Module):
+    def __init__(self, in_channels, out_channels):
+        super().__init__()
+        self.up = nn.ConvTranspose2d(in_channels, out_channels, kernel_size=2, stride=2)
+        self.conv = ConvBlock(out_channels * 2, out_channels)
+
+    def forward(self, x, skip):
+        x = self.up(x)
+        x = torch.cat([skip, x], dim=1)
+        return self.conv(x)
