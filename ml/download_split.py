@@ -1,4 +1,5 @@
 import csv
+import sys
 import urllib.request
 from pathlib import Path
 
@@ -6,7 +7,8 @@ BASE = "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandL
 OUT = Path("data/raw")
 OUT.mkdir(parents=True, exist_ok=True)
 
-with open("data/splits/flood_test_data.csv") as f:
+split = sys.argv[1] if len(sys.argv) > 1 else "test"
+with open(f"data/splits/flood_{split}_data.csv") as f:
     rows = [row for row in csv.reader(f) if row]
 
 for i, (s1_name, label_name) in enumerate(rows, start=1):
