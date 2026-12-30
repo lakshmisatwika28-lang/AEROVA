@@ -58,3 +58,21 @@ def test_up_block_output_depends_on_the_skip():
     y1 = block(x, torch.rand(1, 8, 64, 64))
     y2 = block(x, torch.rand(1, 8, 64, 64))
     assert not torch.allclose(y1, y2)
+
+
+def test_unet_output_has_one_channel_and_same_size():
+    torch = pytest.importorskip("torch")
+    from backend.app.ml.unet import UNet
+
+    model = UNet()
+    y = model(torch.rand(2, 2, 64, 64))
+    assert y.shape == (2, 1, 64, 64)
+
+
+def test_unet_gradients_reach_every_weight():
+    torch = pytest.importorskip("torch")
+    from backend.app.ml.unet import UNet
+
+    model = UNet()
+    model(torch.rand(2, 2, 64, 64)).mean().backward()
+    assert all(p.grad is not None for p in model.parameters())
