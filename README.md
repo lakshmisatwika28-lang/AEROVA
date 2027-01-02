@@ -14,16 +14,12 @@ AI-powered flood impact intelligence system. It finds flooded areas in Sentinel-
 
 
 
-\## Status
+## Status
 
-
-
-\- v0.1.0 done: repository, folder structure, tests, automatic checks (CI)
-
-\- Next: Otsu baseline and evaluation metrics (see \[docs/progress.md](docs/progress.md))
-
-\- Live demo: coming later
-
+- v0.1.0: repository, tests, automatic checks (CI)
+- v0.2.0: trained U-Net beats the Otsu baseline (IoU 0.629 vs 0.231 on the test split, see [docs/eval_reports/unet_vs_otsu.md](docs/eval_reports/unet_vs_otsu.md))
+- Next: flood map with roads and buildings, then the AI report (see [docs/progress.md](docs/progress.md))
+- Live demo: coming later
 
 
 \## Setup
