@@ -15,17 +15,17 @@ def _setup():
 
 
 def test_loss_goes_down_on_a_tiny_batch():
+    _, model, optimizer, image, target, valid = _setup()
     from backend.app.ml.train import train_step
 
-    _, model, optimizer, image, target, valid = _setup()
     losses = [train_step(model, optimizer, image, target, valid) for _ in range(30)]
     assert losses[-1] < losses[0] * 0.8
 
 
 def test_one_step_changes_the_weights():
+    torch, model, optimizer, image, target, valid = _setup()
     from backend.app.ml.train import train_step
 
-    torch, model, optimizer, image, target, valid = _setup()
     before = [p.detach().clone() for p in model.parameters()]
     train_step(model, optimizer, image, target, valid)
     after = list(model.parameters())
