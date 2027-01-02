@@ -2,7 +2,7 @@
 
 
 
-Last updated: 2026-12-05
+Last updated: 2027-01-02
 
 
 
@@ -10,57 +10,65 @@ Last updated: 2026-12-05
 
 \- v0.1.0: repository, folder structure, tracking docs, tests, CI
 
-\- Segmentation scores (precision, recall, IoU, Dice) with unit tests
+\- Week 1: scoring code, mask-to-counts function, Otsu baseline on the test split
 
-\- Function that counts TP, FP, FN while ignoring pixels with no radar or no label, with tests
+\- Week 2: PyTorch data pipeline, U-Net (ConvBlock, DownBlock, UpBlock, UNet), masked loss, training step, epoch and validation functions, training and evaluation scripts, all with tests
 
-\- Test split chips downloaded (90 listed, 182 .tif files in data/raw including 2 Bolivia files)
+\- U-Net trained for 20 epochs on 252 chips (best epoch 14, about 31 minutes on a CPU) and scored on the test split
 
-\- Otsu baseline evaluated on the test split (see docs/eval\_reports/otsu\_baseline.md)
+
+
+\## Key result
+
+Pooled over the test chips, on the same pixels:
+
+
+
+| | Precision | Recall | IoU | Dice |
+
+|---|---|---|---|---|
+
+| Otsu | 0.253 | 0.729 | 0.231 | 0.376 |
+
+| U-Net | 0.759 | 0.786 | 0.629 | 0.772 |
+
+
+
+Full details and limitations: docs/eval\_reports/unet\_vs\_otsu.md
 
 
 
 \## Current milestone
 
-Week 1 wrap-up, then Week 2: U-Net
-
-
-
-\## Key result so far
-
-Otsu baseline, pooled over 88 scored test chips: IoU 0.231, Dice 0.376, precision 0.253, recall 0.729.
-
-Median per-chip IoU is only 0.051. The first Bolivia chip (IoU 0.80) was an unusually easy case.
+v0.2.0: trained U-Net beats the Otsu baseline
 
 
 
 \## Next tasks
 
-\- \[ ] Learn how a neural network sees an image (explanation before code)
+\- \[ ] Decide direction: improve dry-scene behavior, or start the map and infrastructure impact step
 
-\- \[ ] Build a data loader that serves chips to PyTorch
-
-\- \[ ] Build and train a small U-Net
-
-\- \[ ] Score it with the same code and compare with Otsu on the same test chips
+\- \[ ] Score the held-out Bolivia chips (generalization to a new region)
 
 
 
 \## Known issues
 
-\- CI skips the 3 data tests because the data is not on GitHub
+\- One training run with one seed, decision threshold and learning rate not tuned
+
+\- U-Net still makes many false alarms on chips with almost no water
+
+\- CI skips the data tests and the PyTorch tests (the robot has neither)
+
+\- The network only works on sizes divisible by 8 (512 is fine)
 
 \- Git sometimes shows "Deletion of directory failed" on Windows. It is harmless, answer n
-
-\- Otsu per-chip IoU is 0 on chips with no water, by definition of our scoring
-
-\- Early commit messages do not follow the type: description style
 
 
 
 \## Notes
 
-\- Label -1 means no data and is always excluded from scores
+\- Label -1 and pixels without radar are excluded from every score and from the loss
 
-\- Evaluation uses the official Sen1Floods11 hand-labeled test list
+\- The trained weights are not stored in the repository
 
